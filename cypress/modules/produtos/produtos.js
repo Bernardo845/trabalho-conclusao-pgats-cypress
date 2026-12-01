@@ -37,7 +37,7 @@ function validarResultadoDaPesquisa(termo) {
   cy.contains(seletores.tituloLista, /searched products/i).should('be.visible');
   cy.get(seletores.cartaoProduto).should('have.length.greaterThan', 0);
   cy.get(seletores.nomeProdutoNaLista).should(($nomes) => {
-    const nomes = [...$nomes].map((nome) => nome.innerText.toLowerCase());
+    const nomes = $nomes.toArray().map((nome) => nome.innerText.toLowerCase());
     expect(nomes.some((nome) => nome.includes(termo.toLowerCase()))).to.eq(true);
   });
 }
